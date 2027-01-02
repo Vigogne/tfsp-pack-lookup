@@ -1,5 +1,5 @@
 /* Generated version is injected by build_card_pack_lookup.py. */
-const BUILD_ID = "19f235657916";
+const BUILD_ID = "4233f67bf3c5";
 const CACHE_PREFIX = "tfsp-shell-";
 const CACHE_NAME = CACHE_PREFIX + BUILD_ID;
 

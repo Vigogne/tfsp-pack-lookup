@@ -48,7 +48,7 @@
 | 文件 | 用途 |
 | --- | --- |
 | [`index.html`](index.html) | 速查网页本体（GitHub Pages 首页），内嵌 183 张商品封面和 7,254 张卡的全部文字数据 |
-| `card-thumbs/` | 73 张卡图精灵表，每张 640×640、含 100 张 64×64 缩略卡图；卡片详情按需加载对应的一张 |
+| `card-thumbs/` | 73 张 640×640 卡图精灵表，每 100 张 64×64 缩略卡图拼成一张（末张 46 张）；详情按需加载一张 |
 | `sw.js` | Service Worker：页面网络优先、旧缓存版本清理、离线时回退到缓存 |
 | `version.json` | 页面版本清单，供更新检测使用 |
 | [`卡片力量SP卡包全量数据.csv`](卡片力量SP卡包全量数据.csv) | 全量关系表：每行是“一张卡 × 一个来源”，共 16,719 行 |
@@ -66,7 +66,7 @@
 - **缩略卡图**：解码自 `card/cardm_j.cip` 的 64×64 整卡 DXT1 缩略图，7,254 张全部解码成功；每 100 张拼成一张 WebP 精灵表，详情页只请求当前卡所在的那一张。
 - **类型与能力值**：解码 `CARD_Prop.bin`。类型包括通常/效果/仪式/融合/同调/超量/灵摆/调整/反转/二重/同盟/灵魂/卡通等，以及通常/永续/装备/速攻/仪式/场地魔法、通常/永续/反击陷阱。
 - **效果文本**：从 `CARD_Desc_R.bin` 的 Huffman 位流逐卡解码，展开 `CARD_Huff_R.bin` 与 `DICT_R.bin` 词典、`$m` 卡名引用和 `$R` 注音标记，得到 7,254 张卡的完整汉化效果文本。
-- **日文/英文原名**：当前汉化 ISO 只保留了中文 `CARD_Name_R.bin`，没有可机读的日文或英文卡名表。页面按卡密匹配[百鸽公开卡库](https://ygocdb.com/)（获取日期 2027-01-02）：
+- **日文/英文原名**：当前汉化 ISO 只保留了中文 `CARD_Name_R.bin`，没有可机读的日文或英文卡名表。页面按游戏内卡牌 ID / 卡密匹配[百鸽公开卡库](https://ygocdb.com/)，少量缺失记录再按中文名补充（获取日期 2027-01-02）：
   - 6,774 张有日文和英文名；
   - 157 张只有日文名；
   - 323 张未匹配（均为游戏原创卡），界面会显示“公开卡库未匹配”，不会编造名称。
@@ -155,4 +155,4 @@ python -m pip install pillow numpy
 python scripts\build_card_pack_lookup.py
 ```
 
-脚本依赖 Python 标准库、Pillow（封面与卡图编码）和 numpy（DXT1 卡图解码），直接读取 ISO 中的 `SYSDIR/EBOOT.BIN`、`gmodule/rel_Shop.prx`、`duelsys/cardinfo_jpn.ehp`、`card/cardm_j.cip`、`shop/all_j.ehp`、`shop/1.ehp`。页面模板是 `scripts/template.html`，Service Worker 模板是 `scripts/service-worker.js`，按卡密匹配的日英文名缓存为 `scripts/card_names_multilingual.json`（由百鸽 `cards.zip` 整理，构建时不联网）。脚本对 183 个商品、131+52 的数量、183 张封面的尺寸与格式、7,254 张卡图解码、类型/效果解码、商品表指针以及“恶魔之斧”的四个来源做校验。
+脚本依赖 Python 标准库、Pillow（封面与卡图编码）和 numpy（DXT1 卡图解码），直接读取 ISO 中的 `SYSDIR/EBOOT.BIN`、`gmodule/rel_Shop.prx`、`duelsys/cardinfo_jpn.ehp`、`card/cardm_j.cip`、`shop/all_j.ehp`、`shop/1.ehp`。页面模板是 `scripts/template.html`，Service Worker 模板是 `scripts/service-worker.js`，按游戏内卡牌 ID / 卡密匹配的日英文名缓存为 `scripts/card_names_multilingual.json`（由百鸽 `cards.zip` 整理，构建时不联网）。脚本对 183 个商品、131+52 的数量、183 张封面的尺寸与格式、7,254 张卡图解码、类型/效果解码、商品表指针以及“恶魔之斧”的四个来源做校验。
